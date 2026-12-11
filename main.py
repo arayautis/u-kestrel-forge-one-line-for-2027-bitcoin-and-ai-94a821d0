@@ -40,6 +40,16 @@ def validate_entry(text):
         raise ValueError(
             "Entry must stay one tight single line (no line breaks)."
         )
+    if text != text.strip():
+        raise ValueError("Entry must not start or end with whitespace.")
+    # Subject guard: the judge compares predictions about Bitcoin and AI
+    # agents in 2027, so an entry that lost either word would lose to any
+    # entry that is plainly on subject.
+    for word in ("Bitcoin", "2027"):
+        if word not in text:
+            raise ValueError(
+                "Entry must mention %r (the bounty subject)." % word
+            )
 
 
 def write_entry(text):
